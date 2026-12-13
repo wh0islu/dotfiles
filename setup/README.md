@@ -29,7 +29,7 @@ group, including GUI apps; prefer `--server` on remote machines.
 | `--metasploit` | Kali and Arch packages; separate upstream install on Ubuntu |
 | `--passwords` | John the Ripper, hashcat, hashcat-utils, Hydra, clinfo |
 | `--network` | tcpdump, tshark, socat, mtr, iperf3, traceroute, ethtool, nethogs |
-| `--web` | sqlmap, mitmproxy, testssl.sh, nikto |
+| `--web` | sqlmap, mitmproxy, testssl.sh, nikto, dirb (AUR on Arch, via yay or paru) |
 | `--webfuzz` | ParamSpider, Arjun, dalfox, gobuster, gospider, hakrawler, wfuzz (Kali/Ubuntu only) |
 | `--wireless` | aircrack-ng, iw, hcxtools |
 | `--forensics` | binwalk, foremost, Sleuth Kit, ExifTool, YARA |

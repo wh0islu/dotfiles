@@ -8,6 +8,8 @@ $python
 $character"""
 
 add_newline = true
+command_timeout = 2000
+scan_timeout = 1000
 
 [directory]
 style = "bold #6bd6d6"

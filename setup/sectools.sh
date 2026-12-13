@@ -305,6 +305,22 @@ else
         echo 'Using existing package databases. Keep Arch fully updated; this does not refresh databases.'
     fi
     run sudo pacman "$pacman_mode" --needed "${packages[@]}"
+
+    # AUR-only packages. An AUR helper builds them from a third-party PKGBUILD,
+    # so this is limited to dirb and the helper asks you to review it.
+    if "$web"; then
+        aur_helper=
+        for candidate in yay paru; do
+            if command -v "$candidate" >/dev/null 2>&1; then aur_helper=$candidate; break; fi
+        done
+        if [[ -n $aur_helper ]] || "$dry_run"; then
+            echo 'dirb is an AUR package (not in the official repositories); review its PKGBUILD when prompted.'
+            if ! run "${aur_helper:-yay}" -S --needed dirb; then failures+=(dirb); fi
+        else
+            echo 'dirb is only in the AUR and no AUR helper (yay or paru) was found; install it manually.' >&2
+            failures+=(dirb)
+        fi
+    fi
 fi
 
 install_latest_go() (

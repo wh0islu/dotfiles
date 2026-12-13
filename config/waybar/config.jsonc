@@ -11,6 +11,7 @@
     "custom/mem-graph",
     "custom/temp-graph",
     "custom/net-graph",
+    "custom/htb-vpn",
     "custom/disk-alert",
     "backlight",
     "battery",
@@ -81,6 +82,14 @@
     "return-type": "json",
     "restart-interval": 5,
     "on-click": "$HOME/.local/bin/network-menu",
+  },
+  // HTB VPN indicator: dim icon when off, green icon + IP when connected.
+  // Click toggles the openvpn-client@htb unit (asks for the sudo password in a small terminal).
+  "custom/htb-vpn": {
+    "exec": "$HOME/.local/bin/htb-vpn-status",
+    "return-type": "json",
+    "restart-interval": 5,
+    "on-click": "$HOME/.local/bin/htb-vpn gui",
   },
   "backlight": {
     "format": "󰃠",

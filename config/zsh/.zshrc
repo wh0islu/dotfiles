@@ -52,6 +52,12 @@ bindkey '^[[Z' reverse-menu-complete
 export PATH="$HOME/.local/bin:$PATH"
 path=($HOME/.local/share/gem/ruby/*/bin(N/) $path)
 
+# Ferramentas de seguranca (setup/sectools.sh): dnsx, subfinder, httpx, nuclei...
+# Vem antes no PATH de proposito: seleciona o httpx da ProjectDiscovery, nao o
+# executavel Python de mesmo nome (ver setup/README.md).
+[[ -d "${SECTOOLS_HOME:-$HOME/.local/share/sectools}/bin" ]] && \
+    path=("${SECTOOLS_HOME:-$HOME/.local/share/sectools}/bin" $path)
+
 # Android SDK (Arch/Linux)
 #export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
 #export ANDROID_HOME="$ANDROID_SDK_ROOT"
