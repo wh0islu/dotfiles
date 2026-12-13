@@ -71,7 +71,7 @@ verify package candidates.
 | `--metasploit` | Arch package; separate upstream installation on Ubuntu |
 | `--passwords` | John the Ripper (`john`), hashcat, hashcat-utils, Hydra, clinfo |
 | `--network` | tcpdump, tshark (`wireshark-cli`), socat, mtr, iperf3, traceroute, ethtool, nethogs |
-| `--web` | sqlmap, mitmproxy, testssl.sh, nikto |
+| `--web` | sqlmap, mitmproxy, testssl.sh, nikto, dirb (AUR on Arch, built with yay or paru) |
 | `--wireless` | aircrack-ng, iw, hcxtools |
 | `--forensics` | binwalk, foremost, Sleuth Kit, ExifTool, YARA |
 | `--reverse` | radare2, GDB, strace, ltrace, checksec, hexedit |
@@ -90,7 +90,7 @@ The hardware-related `--opencl-cpu` option remains explicit.
 | --- | --- |
 | Recover passwords or audit password strength | `--passwords`: John and Hashcat for hashes; Hydra for authentication testing |
 | Diagnose connectivity and traffic | `--network`: mtr/traceroute for routes, iperf3 for bandwidth, tcpdump/tshark for packets, nethogs for per-process traffic |
-| Inspect HTTP and TLS behavior | `--web`: mitmproxy for HTTP inspection, testssl.sh for TLS checks; Nikto and SQLmap for web security testing |
+| Inspect HTTP and TLS behavior | `--web`: mitmproxy for HTTP inspection, testssl.sh for TLS checks; Nikto, SQLmap and dirb for web security testing |
 | Examine Wi-Fi configuration and captures | `--wireless`: iw, aircrack-ng and hcxtools |
 | Inspect files, metadata and disk images | `--forensics`: ExifTool for metadata, binwalk for embedded data, foremost for recovery, Sleuth Kit for filesystem analysis, YARA for matching rules |
 | Debug programs and examine binaries | `--reverse`: GDB/radare2, strace/ltrace, checksec and hexedit |

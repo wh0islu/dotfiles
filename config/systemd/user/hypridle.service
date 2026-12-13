@@ -1,12 +1,10 @@
 [Unit]
 Description=Hyprland idle management
 After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
 
 [Service]
 Type=simple
 ExecStart=/usr/bin/hypridle --config %h/.config/hypr/hypridle.conf
 Restart=on-failure
 RestartSec=2
-
-[Install]
-WantedBy=default.target

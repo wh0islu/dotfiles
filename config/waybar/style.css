@@ -72,6 +72,7 @@ window#waybar {
 #custom-disk-alert,
 #custom-temp-graph,
 #custom-net-graph,
+#custom-htb-vpn,
 #backlight,
 #battery,
 #pulseaudio,
@@ -115,6 +116,11 @@ window#waybar {
 #custom-cpu-graph.critical,
 #custom-mem-graph.critical,
 #custom-net-graph.disconnected { color: @meter_alert; }
+
+#custom-htb-vpn.disconnected { color: @muted; }
+#custom-htb-vpn.connecting { color: @warning; }
+#custom-htb-vpn.connected { color: @accent; }
+#custom-htb-vpn:hover { background: @raised; }
 
 #battery { color: @text; }
 #pulseaudio { color: @secondary; }
