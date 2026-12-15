@@ -15,7 +15,7 @@ Choose one or more groups:
   --helpers       Additional Go utilities from the original installer
   --dns           massdns, puredns, DNSRecon (isolated with pipx)
   --screenshots   gowitness and Chromium
-  --metasploit    Metasploit (Kali/Arch package; separate upstream setup on Ubuntu)
+  --metasploit    Metasploit (Kali/Arch package; separate upstream setup on Ubuntu/Debian)
   --passwords     John the Ripper, Hashcat, hashcat-utils, Hydra, clinfo
   --network       tcpdump, tshark, socat, mtr, iperf3, traceroute, ethtool, nethogs
   --web           SQLmap, mitmproxy, testssl.sh, Nikto
@@ -35,13 +35,13 @@ Options:
   --dry-run       Print commands without downloads or changes
   --upgrade-system
                   Upgrade with Kali full-upgrade, Ubuntu upgrade or pacman -Syu
-  --os=NAME       Preview kali, ubuntu or arch; requires --dry-run
+  --os=NAME       Preview kali, debian, ubuntu or arch; requires --dry-run
   --opencl-cpu    Add PoCL for CPU OpenCL support (not included in --all)
   --go-latest     Install the latest stable Go from go.dev in the user directory
   -h, --help      Show this help
 
 No group selected: show help without installing anything.
-Distribution is detected from /etc/os-release. Kali Rolling, Ubuntu and Arch are supported.
+Distribution is detected from /etc/os-release. Kali Rolling, Debian 13+, Ubuntu and Arch are supported.
 Run as your regular user; package installation uses sudo and asks for confirmation.
 User tools: ~/.local/share/sectools/bin (or $SECTOOLS_HOME/bin).
 Rerunning installs the latest upstream Go tools and updates the pipx tools.
@@ -108,15 +108,24 @@ else
     source /etc/os-release
 fi
 case ${ID:-} in
-    kali|ubuntu) package_manager=apt-get ;;
+    kali|ubuntu|debian) package_manager=apt-get ;;
     arch) package_manager=pacman ;;
-    *) printf 'Unsupported distribution: %s. Supported: Kali, Ubuntu and Arch Linux.\n' "${ID:-unknown}" >&2; exit 1 ;;
+    *) printf 'Unsupported distribution: %s. Supported: Kali, Debian, Ubuntu and Arch Linux.\n' "${ID:-unknown}" >&2; exit 1 ;;
 esac
 printf 'Detected: %s; package manager: %s\n' "${PRETTY_NAME:-$ID}" "$package_manager"
 if [[ $ID == ubuntu && ${VERSION_ID:-} != preview ]] &&
     { "$recon" || "$helpers" || "$dns" || "$screenshots" || "$webfuzz"; }; then
     if [[ ! ${VERSION_ID:-} =~ ^[0-9]+\.[0-9]+$ ]] || (( ${VERSION_ID%%.*} < 24 )); then
         echo 'Source-tool groups require Ubuntu 24.04+ (Go 1.21+ and Python 3.12+). No changes made.' >&2
+        exit 1
+    fi
+fi
+# Debian stable before trixie (13) ships Go/Python too old for the source tools.
+# Testing/sid carry no VERSION_ID and are assumed new enough.
+if [[ $ID == debian && ${VERSION_ID:-} != preview ]] &&
+    { "$recon" || "$helpers" || "$dns" || "$screenshots" || "$webfuzz"; }; then
+    if [[ ${VERSION_ID:-} =~ ^[0-9]+$ ]] && (( VERSION_ID < 13 )); then
+        echo 'Source-tool groups require Debian 13 (trixie) or newer (Go 1.21+ and Python 3.12+). No changes made.' >&2
         exit 1
     fi
 fi
@@ -176,13 +185,14 @@ if [[ $package_manager == apt-get ]]; then
             perl-image-exiftool) apt_packages+=(libimage-exiftool-perl) ;;
             pocl) apt_packages+=(pocl-opencl-icd) ;;
             chromium)
-                if [[ $ID == kali ]]; then apt_packages+=(chromium); else apt_packages+=(chromium-browser); fi
+                # Ubuntu's apt package is the chromium-browser snap shim; Kali and Debian ship chromium.
+                if [[ $ID == ubuntu ]]; then apt_packages+=(chromium-browser); else apt_packages+=(chromium); fi
                 ;;
             metasploit)
                 if [[ $ID == kali ]]; then
                     apt_packages+=(metasploit-framework)
                 else
-                    echo 'UNAVAILABLE: Metasploit needs separate upstream installation on Ubuntu; see setup/README.md.' >&2
+                    echo 'UNAVAILABLE: Metasploit needs separate upstream installation on Ubuntu/Debian; see setup/README.md.' >&2
                     failures+=(metasploit)
                 fi
                 ;;

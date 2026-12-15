@@ -99,6 +99,26 @@ esac
         self.assertEqual(self.run_script("--base", "--dry-run").returncode, 0)
         self.assertFalse(self.log.exists())
 
+    def test_debian_server_preview(self):
+        self.release.write_text('ID=debian\nVERSION_ID="13"\n')
+        result = self.run_script("--server", "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("apt-get install --no-install-recommends", result.stdout)
+        for name in ("dnsutils", "hping3", "golang-go", "tshark", "naabu", "ParamSpider"):
+            self.assertIn(name, result.stdout)
+
+    def test_debian_screenshots_use_chromium_not_browser(self):
+        self.release.write_text('ID=debian\nVERSION_ID="13"\n')
+        result = self.run_script("--screenshots", "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("chromium", result.stdout)
+        self.assertNotIn("chromium-browser", result.stdout)
+
+    def test_old_debian_rejected_for_source_groups(self):
+        self.release.write_text('ID=debian\nVERSION_ID="12"\n')
+        self.assertEqual(self.run_script("--server", "--dry-run").returncode, 1)
+        self.assertEqual(self.run_script("--base", "--dry-run").returncode, 0)
+
     def test_unavailable_metasploit_is_not_reported_as_success(self):
         result = self.run_script("--metasploit", "--dry-run")
         self.assertEqual(result.returncode, 1)

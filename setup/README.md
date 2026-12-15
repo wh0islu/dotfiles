@@ -1,9 +1,9 @@
-# Security tools (Kali, Ubuntu and Arch)
+# Security tools (Kali, Debian, Ubuntu and Arch)
 
 `sectools.sh` installs security tools independently of the desktop installer. Run it from
 the repository root as a regular user with sudo; with no arguments it only shows help.
-It detects the system from `/etc/os-release` and uses `apt-get` (Kali, Ubuntu) or `pacman`
-(Arch); source-built groups need Ubuntu 24.04+. Other systems are rejected.
+It detects the system from `/etc/os-release` and uses `apt-get` (Kali, Debian, Ubuntu) or `pacman`
+(Arch); source-built groups need Ubuntu 24.04+ or Debian 13+. Other systems are rejected.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ It detects the system from `/etc/os-release` and uses `apt-get` (Kali, Ubuntu) o
 export PATH="$HOME/.local/share/sectools/bin:$PATH"
 ```
 
-`--dry-run` can preview another system with `--os=kali|ubuntu|arch`. `--all` selects every
+`--dry-run` can preview another system with `--os=kali|debian|ubuntu|arch`. `--all` selects every
 group, including GUI apps; prefer `--server` on remote machines.
 
 ## Groups
